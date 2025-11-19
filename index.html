@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator Input Tunggal</title>
+</head>
+<body>
+
+    <div style="width: 250px; margin: 50px auto; padding: 10px; border: 1px solid black;">
+        <h3>Kalkulator Ringkas</h3>
+        <input type="text" id="expression" placeholder="Masukkan hitungan (cth: 10+5*2)" style="width: 90%; padding: 5px; margin-bottom: 10px;">
+        <button onclick="calculate()" style="padding: 5px 10px;">Hitung Hasil</button>
+        <input type="text" id="result" readonly placeholder="Hasil" style="width: 90%; padding: 5px; margin-top: 10px;">
+    </div>
+
+<script>
+    // Logika JavaScript Sederhana
+    function calculate() {
+        // 1. Ambil elemen inputan dan hasil
+        const expressionInput = document.getElementById('expression');
+        const resultInput = document.getElementById('result');
+        // 2. Ambil string yang diketik user
+        const expression = expressionInput.value;
+        try {
+            // 3. Hitung ekspresi menggunakan eval()
+            const result = eval(expression); 
+            // 4. Tampilkan hasil di kolom 'result'
+            resultInput.value = result;   
+        } catch (e) {
+            // 5. Tangani jika ada error (misalnya: input kosong, operator tidak valid)
+            resultInput.value = 'Input Salah/Error';
+        }
+    }
+</script>
+
+</body>
+</html>
